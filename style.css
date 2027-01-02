@@ -1,38 +1,148 @@
+/* =========================================================
+   DERS SANAL PANOLARI - İrfan Bileydi MTAL
+   ========================================================= */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    width: 100vw;
-    height: 100vh;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: url('assets/Arkaplan.png') no-repeat center center fixed;
+    background-image: url('./assets/Arkaplan.png'), linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+    background-repeat: no-repeat;
+    background-position: center center;
     background-size: cover;
+    background-attachment: fixed;
+    color: #2c3e50;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     align-items: center;
-    overflow: hidden;
+    justify-content: center;
+    overflow-x: hidden;
     transition: background 0.5s ease;
 }
 
-/* Şeffaf Tam Ekran Giriş Katmanı */
+/* --- ÖZEL GÜN VE BAYRAM TEMALARI --- */
+body.tema-milli {
+    background-image: url('./assets/ResmiBayramArkaplan.png'), linear-gradient(135deg, #c0392b 0%, #e74c3c 100%) !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+}
+
+body.tema-anma {
+    background-image: url('./assets/AnmaArkaplan.png'), linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+}
+
+body.tema-dini {
+    background: linear-gradient(135deg, #004d40 0%, #00796b 100%) fixed !important;
+}
+
+body.tema-ozel {
+    background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%) fixed !important;
+}
+
+/* --- ÜST ORTA KATEGORİ DEĞİŞTİRİCİ --- */
+.category-switcher {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 6px;
+    border-radius: 32px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(8px);
+    max-width: 92vw;
+    overflow-x: auto;
+}
+
+.cat-btn {
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 9px 22px;
+    border-radius: 26px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.cat-btn:hover {
+    background: rgba(44, 62, 80, 0.08);
+    color: #1e293b;
+}
+
+.cat-btn.active {
+    background: #1e293b;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(30, 41, 59, 0.25);
+}
+
+/* --- SAĞ ÜST MÜZİK BUTONU --- */
+.music-btn {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    color: #1e293b;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.05);
+    background: #ffffff;
+}
+
+/* --- SOL ALT OKUL LOGOSU --- */
+.logo-container {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 900;
+    pointer-events: none;
+}
+
+.logo-container img {
+    width: 72px;
+    height: auto;
+    opacity: 0.92;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.15));
+}
+
+/* --- TAM EKRAN GİRİŞ KAPLAMASI (OVERLAY) --- */
 .welcome-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: flex;
-    justify-content: center;
     align-items: center;
-    z-index: 100;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
 .welcome-overlay.hidden {
@@ -42,245 +152,347 @@ body {
 }
 
 .welcome-box {
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 50px 40px;
-    border-radius: 20px;
+    background: #ffffff;
+    max-width: 520px;
+    width: 100%;
+    padding: 42px 32px;
+    border-radius: 24px;
     text-align: center;
-    color: #fff;
-    max-width: 600px;
-    width: 90%;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    animation: popIn 0.35s ease;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .welcome-box h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 8px;
 }
 
 .school-name {
-    font-size: 1.2rem;
-    color: #f39c12;
-    font-weight: 600;
-    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #c0392b;
+    margin-bottom: 16px;
 }
 
 .welcome-desc {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     line-height: 1.6;
-    margin-bottom: 30px;
-    color: #ecf0f1;
+    color: #475569;
+    margin-bottom: 28px;
 }
 
 .enter-btn {
-    padding: 15px 35px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #fff;
-    background: #e67e22;
+    background: #1e293b;
+    color: #ffffff;
     border: none;
+    padding: 13px 32px;
     border-radius: 30px;
+    font-size: 1.05rem;
+    font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
-    transition: transform 0.2s ease, background 0.3s ease;
+    box-shadow: 0 6px 16px rgba(30, 41, 59, 0.25);
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .enter-btn:hover {
-    background: #d35400;
-    transform: scale(1.05);
+    background: #0f172a;
+    transform: translateY(-2px);
 }
 
-/* Müzik Butonu */
-.music-btn {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    padding: 10px 18px;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 20px;
-    cursor: pointer;
-    backdrop-filter: blur(5px);
-    z-index: 10;
-    font-weight: 600;
-}
-
-/* Sol Alt Kenar Logo Stili */
-.logo-container {
-    position: absolute;
-    bottom: 25px;
-    left: 25px;
-    width: 85px;
-    height: 85px;
-    z-index: 10;
-    background: rgba(255, 255, 255, 0.85);
-    padding: 8px;
-    border-radius: 50%;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+/* --- ANA PANO KAPSAYICISI VE KARTLAR --- */
+.board-container {
+    width: 100%;
+    max-width: 800px;
+    padding: 96px 20px 104px;
     display: flex;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(5px);
-}
-
-.logo-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 50%;
-}
-
-/* Pano Alanı */
-.board-container {
-    position: relative;
-    width: 80%;
-    max-width: 900px;
-    height: 65vh;
-    margin-top: 8vh;
 }
 
 .page {
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: none;
     width: 100%;
-    height: 100%;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(20px);
-    transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+    animation: fadeIn 0.35s ease;
 }
 
 .page.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+    display: block;
 }
 
-/* İçerik Kartları */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .content-card {
-    background: rgba(255, 255, 255, 0.88);
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 22px;
+    padding: 44px 34px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    backdrop-filter: blur(8px);
     text-align: center;
-    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 .badge {
-    background: #3498db;
-    color: #fff;
-    padding: 5px 15px;
-    border-radius: 15px;
+    display: inline-block;
+    background: #c0392b;
+    color: #ffffff;
+    padding: 7px 18px;
+    border-radius: 20px;
     font-size: 0.9rem;
-    font-weight: bold;
-    margin-bottom: 20px;
-    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 22px;
+    letter-spacing: 0.3px;
 }
 
 .warning-badge {
-    background: #c0392b;
-}
-
-.title-text {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #2c3e50;
-    margin-bottom: 20px;
-}
-
-.description {
-    font-size: 1.2rem;
-    color: #444;
-    max-width: 650px;
-    line-height: 1.6;
-}
-
-.warning-title {
-    color: #c0392b;
-}
-
-/* Karşılaştırma Kutusu */
-.comparison-box {
-    margin: 20px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-    max-width: 600px;
-    text-align: left;
-    font-size: 1.1rem;
-}
-
-.comparison-box .wrong {
-    background: rgba(231, 76, 60, 0.15);
-    padding: 12px 18px;
-    border-left: 5px solid #e74c3c;
-    border-radius: 8px;
-    color: #c0392b;
-    font-weight: 600;
-}
-
-.comparison-box .correct {
-    background: rgba(46, 204, 113, 0.15);
-    padding: 12px 18px;
-    border-left: 5px solid #2ecc71;
-    border-radius: 8px;
-    color: #27ae60;
-    font-weight: 600;
-}
-
-/* Navigasyon Barı */
-.navigation {
-    margin-bottom: 30px;
-    display: flex;
-    gap: 12px;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 8px 20px;
-    border-radius: 30px;
-    backdrop-filter: blur(5px);
-}
-
-.nav-btn {
-    padding: 10px 20px;
-    border: none;
-    background: transparent;
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    border-radius: 20px;
-    transition: background 0.3s ease;
-}
-
-.nav-btn.active, .nav-btn:hover {
     background: #e67e22;
 }
 
-/* --- ÖZEL GÜN VE BAYRAM TEMALARI --- */
-/* (Eğer arkaplanlar assets klasöründeyse başlarına 'assets/' ekledik, ana dizindeyse kaldırabilirsin) */
-
-body.tema-milli {
-    background: url('assets/ResmiBayramArkaplan.png') no-repeat center center fixed !important;
-    background-size: cover !important;
+.title-text {
+    font-size: 2.05rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 14px;
+    line-height: 1.3;
 }
 
-body.tema-anma {
-    background: url('assets/AnmaArkaplan.png') no-repeat center center fixed !important;
-    background-size: cover !important;
+.warning-title {
+    color: #d35400;
 }
 
-body.tema-dini {
-    background: linear-gradient(135deg, #004d40 0%, #00796b 100%) fixed !important;
+.description {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: #475569;
+    max-width: 620px;
 }
 
-body.tema-ozel {
-    background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%) fixed !important;
+/* --- EDEBİYAT: TÜRKÇE HASSASİYETİ --- */
+.correction-card {
+    border-top: 6px solid #e67e22;
+}
+
+.comparison-box {
+    width: 100%;
+    max-width: 520px;
+    margin: 16px 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.comparison-box .wrong,
+.comparison-box .correct {
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.comparison-box .wrong {
+    background: #fdecea;
+    color: #c0392b;
+    border-left: 4px solid #e74c3c;
+}
+
+.comparison-box .correct {
+    background: #eafaf1;
+    color: #1e8449;
+    border-left: 4px solid #27ae60;
+}
+
+/* --- MATEMATİK: ASAL MI? OYUNU --- */
+.asal-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    padding: 7px 16px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+    border-color: #16a085;
+    color: #16a085;
+}
+
+.mode-btn.active {
+    background: #16a085;
+    color: #ffffff;
+    border-color: #16a085;
+}
+
+.asal-stats {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    color: #334155;
+}
+
+.asal-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.asal-btn {
+    padding: 13px 34px;
+    border: none;
+    border-radius: 26px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.15s ease;
+}
+
+.asal-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+}
+
+.asal-btn.yes { background: #27ae60; }
+.asal-btn.no { background: #e74c3c; }
+
+.next-btn {
+    margin-top: 14px;
+    padding: 9px 22px;
+    border: none;
+    border-radius: 22px;
+    background: #2980b9;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.next-btn:hover {
+    background: #1f6391;
+}
+
+/* --- ALT SAYFA GEÇİŞ NAVİGASYONU --- */
+.navigation {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 950;
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 12px;
+    border-radius: 32px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(8px);
+    max-width: 92vw;
+    overflow-x: auto;
+}
+
+.nav-btn {
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 10px 18px;
+    border-radius: 22px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(44, 62, 80, 0.08);
+    color: #1e293b;
+}
+
+.nav-btn.active {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+/* --- MOBİL VE DAR EKRAN UYUMU --- */
+@media (max-width: 680px) {
+    .category-switcher {
+        top: 12px;
+        padding: 4px;
+    }
+
+    .cat-btn {
+        padding: 7px 14px;
+        font-size: 0.85rem;
+    }
+
+    .music-btn {
+        top: auto;
+        bottom: 84px;
+        right: 12px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    .logo-container {
+        display: none;
+    }
+
+    .board-container {
+        padding: 80px 14px 96px;
+    }
+
+    .content-card {
+        padding: 30px 20px;
+    }
+
+    .title-text {
+        font-size: 1.55rem;
+    }
+
+    .description {
+        font-size: 1rem;
+    }
+
+    .asal-btn {
+        padding: 11px 24px;
+        font-size: 1rem;
+    }
 }

@@ -1,0 +1,102 @@
+{
+  "teoremler": [
+    {
+      "id": 1,
+      "ad": "Pisagor Teoremi",
+      "bulucu": "Pisagor (MÖ 570 - 495)",
+      "aciklama": "Bir dik üçgende dik kenarların karelerinin toplamı, hipotenüsün karesine eşittir: a² + b² = c²."
+    },
+    {
+      "id": 2,
+      "ad": "Fermat'ın Son Teoremi",
+      "bulucu": "Pierre de Fermat (1637) — İspat: Andrew Wiles (1994)",
+      "aciklama": "n > 2 bir tam sayı olmak üzere xⁿ + yⁿ = zⁿ eşitliğini sağlayan pozitif tam sayılar yoktur. İspatlanması 357 yıl sürmüştür."
+    },
+    {
+      "id": 3,
+      "ad": "Öklid'in Sonsuz Asal Sayılar Teoremi",
+      "bulucu": "Öklid (MÖ 300 civarı)",
+      "aciklama": "Asal sayıların sonlu olmadığını, sonsuza kadar devam ettiğini çelişkiyle ispatlayan klasik teoremdir."
+    },
+    {
+      "id": 4,
+      "ad": "Dört Renk Teoremi",
+      "bulucu": "Francis Guthrie (1852) — İspat: Appel & Haken (1976)",
+      "aciklama": "Herhangi bir haritayı, komşu bölgeler aynı renk olmayacak şekilde boyamak için en fazla 4 renk yeterlidir."
+    },
+    {
+      "id": 5,
+      "ad": "Euler'in Çokyüzlü Formülü",
+      "bulucu": "Leonhard Euler (1752)",
+      "aciklama": "Dışbükey çokyüzlülerde Köşe (V), Kenar (E) ve Yüz (F) sayıları arasında her zaman V - E + F = 2 eşitliği vardır."
+    },
+    {
+      "id": 6,
+      "ad": "Güvercin Yuvası İlkesi",
+      "bulucu": "Peter Gustav Lejeune Dirichlet (1834)",
+      "aciklama": "n tane yuvaya n+1 güvercin konulursa, en az bir yuvada birden fazla güvercin bulunmak zorundadır."
+    },
+    {
+      "id": 7,
+      "ad": "Bayes Teoremi",
+      "bulucu": "Thomas Bayes (1763)",
+      "aciklama": "Yeni bir bilgi elde edildiğinde bir olayın gerçekleşme olasılığının nasıl güncelleneceğini hesaplar."
+    },
+    {
+      "id": 8,
+      "ad": "Büyük Sayılar Yasası",
+      "bulucu": "Jacob Bernoulli (1713)",
+      "aciklama": "Bir deney ne kadar çok tekrarlanırsa, sonuçların ortalaması teorik beklenen değere o kadar yaklaşır."
+    }
+  ],
+  "turk_matematikciler": [
+    {
+      "id": 1,
+      "ad": "Cahit Arf",
+      "donem": "1910 - 1997",
+      "katki": "Arf değişmezi (Arf invariant), Arf halkaları ve Arf kapanışı ile cebir ve sayılar teorisine dünya çapında katkılar sağladı. 10 TL banknotun arka yüzünde portresi yer alır."
+    },
+    {
+      "id": 2,
+      "ad": "Ali Kuşçu",
+      "donem": "1403 - 1474",
+      "katki": "Fatih Sultan Mehmet döneminde İstanbul'a davet edilerek Ayasofya Medresesi'nde ders verdi. Astronomi ve matematik alanında 'Risale fi'l-Hisab' gibi önemli eserler yazdı."
+    },
+    {
+      "id": 3,
+      "ad": "El-Harezmi",
+      "donem": "780 - 850",
+      "katki": "Cebir kelimesi onun 'El-Kitab'ül-Muhtasar fi Hisab'il-Cebr ve'l-Mukabele' eserinden gelir. 'Algoritma' kavramı da onun adından türetilmiştir."
+    },
+    {
+      "id": 4,
+      "ad": "Gıyaseddin Cemşid el-Kaşi",
+      "donem": "1380 - 1429",
+      "katki": "Ondalık kesirleri sistemli biçimde kullanan ve Pi sayısını (π) 16 basamağa kadar doğru hesaplayan ünlü astronom ve matematikçidir."
+    },
+    {
+      "id": 5,
+      "ad": "Kerim Erim",
+      "donem": "1894 - 1952",
+      "katki": "Türkiye'nin ilk doktoralı matematikçisidir. İstanbul Üniversitesi'nde modern matematik eğitiminin ve teorik fizik çalışmalarının öncüsü oldu."
+    },
+    {
+      "id": 6,
+      "ad": "Salih Zeki",
+      "donem": "1864 - 1921",
+      "katki": "Türkiye'de modern matematiğin ve bilim tarihinin kurucularındandır. 'Âsâr-ı Bâkiye' adlı eseriyle İslam ve Türk bilim tarihini derledi."
+    },
+    {
+      "id": 7,
+      "ad": "Ömer Hayyam",
+      "donem": "1048 - 1131",
+      "katki": "Edebiyatta rubaileriyle tanınsa da, üçüncü dereceden denklemleri geometrik olarak çözen ve Celali Takvimi'ni hazırlayan büyük bir matematikçidir."
+    },
+    {
+      "id": 8,
+      "ad": "Ratip Berker",
+      "donem": "1909 - 1997",
+      "katki": "Akışkanlar mekaniği ve uygulamalı matematik alanındaki çalışmalarıyla uluslararası üne kavuşan Türk bilim insanıdır."
+    }
+  ]
+}
